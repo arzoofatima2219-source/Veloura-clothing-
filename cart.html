@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bag - Veloura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Manrope", Arial, Helvetica, sans-serif; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .veloura-logo { font-size: 30px; font-weight: 700; letter-spacing: .18em; line-height: 1; text-transform: uppercase; }
+    .footer-heading { font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+  </style>
+</head>
+<body class="bg-white text-black">
+  <div class="bg-[#f6eee8] text-center text-[13px] leading-6 py-3">
+    All custom sizing queries are handled through WhatsApp and contact support.
+  </div>
+  <div class="bg-black text-center text-[13px] leading-6 py-3 text-white">
+    Veloura Luxury Pret - new abayas, embroidered kurtas, and tailored sets now available.
+  </div>
+
+  <header class="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(0,0,0,0.12)]">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 md:px-8">
+      <div class="flex min-w-[150px] items-center gap-6">
+        <button id="menu-btn" class="flex items-center gap-2 text-[13px]" type="button">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+          <span class="hidden md:inline">Menu</span>
+        </button>
+        <button id="search-btn" class="flex items-center gap-2 text-[13px]" type="button">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+          Search
+        </button>
+      </div>
+
+      <a class="veloura-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" href="index.html" aria-label="Veloura home">Veloura</a>
+
+      <div class="flex min-w-[150px] items-center justify-end gap-6">
+        <a class="flex items-center gap-2 text-[13px]" href="contact.html">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+          Account
+        </a>
+        <a class="flex items-center gap-2 text-[13px] font-bold underline underline-offset-4" href="cart.html">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          Bag <span id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="hidden border-t border-neutral-100 md:block">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-center gap-10 px-8 py-4 text-[14px]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="kurta.html" class="hover:underline">Kurtas</a>
+        <a href="formal.html" class="hover:underline">Formal</a>
+        <a href="abbaya.html" class="hover:underline">Abayas</a>
+        <a href="shop.html" class="hover:underline">Outlets</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="contact.html" class="hover:underline">Contact</a>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-neutral-100 bg-white px-4 py-5">
+      <div class="grid gap-4 text-[14px]">
+        <a href="index.html">Home</a>
+        <a href="kurta.html">Kurtas</a>
+        <a href="formal.html">Formal</a>
+        <a href="abbaya.html">Abayas</a>
+        <a href="shop.html">Outlets</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-panel" class="fixed inset-x-0 top-0 z-[60] hidden border-b border-neutral-200 bg-white p-4 shadow-xl md:p-8">
+    <div class="mx-auto flex max-w-[900px] items-center gap-4">
+      <span class="material-symbols-outlined">search</span>
+      <input id="search-input" class="w-full text-xl outline-none" type="search" placeholder="Search abayas, kurtas, formal dresses..." />
+      <button id="close-search" class="material-symbols-outlined" type="button">close</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="relative min-h-[420px] overflow-hidden md:min-h-[520px]">
+      <img class="h-[420px] w-full object-cover object-center md:h-[520px]" src="assets/images/cart.webp" alt="Shopping bag" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-4 py-12 text-white md:px-8 md:py-16">
+        <p class="text-xs font-bold uppercase tracking-[0.24em]">Review Your Pieces</p>
+        <h1 class="serif mt-5 text-[52px] font-semibold leading-tight md:text-[76px]">Your shopping bag.</h1>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 md:grid-cols-[1fr_380px] md:px-8 md:py-20">
+      <div>
+        <div class="mb-6 flex flex-col justify-between gap-4 border-b border-neutral-200 pb-5 md:flex-row md:items-end">
+          <div>
+            <h2 class="serif text-[34px] font-semibold">Bag Items</h2>
+            <p class="mt-2 text-sm text-neutral-600">Adjust quantities or remove pieces before checkout.</p>
+          </div>
+          <button id="clear-cart-btn" class="hidden border border-neutral-300 px-5 py-3 text-sm font-bold hover:border-black" type="button">Clear Bag</button>
+        </div>
+
+        <div id="cart-items" class="grid gap-5"></div>
+
+        <div id="empty-cart" class="hidden border border-neutral-200 bg-[#f6f6f6] p-8 text-center">
+          <h3 class="serif text-[30px] font-semibold">Your bag is empty.</h3>
+          <p class="mx-auto mt-3 max-w-md text-sm leading-7 text-neutral-700">Add your favorite abayas, kurtas, or formal pieces and they will appear here.</p>
+          <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <a class="bg-black px-7 py-4 text-sm font-bold text-white" href="kurta.html">Shop Kurtas</a>
+            <a class="border border-black px-7 py-4 text-sm font-bold" href="abbaya.html">Shop Abayas</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="h-fit border border-neutral-200 p-6">
+        <h2 class="serif text-[30px] font-semibold">Order Summary</h2>
+        <div class="mt-6 grid gap-4 border-b border-neutral-200 pb-6 text-sm">
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <strong>PKR <span id="subtotal">0</span></strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Estimated Shipping</span>
+            <strong>PKR <span id="shipping">0</span></strong>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-between text-lg font-bold">
+          <span>Total</span>
+          <span>PKR <span id="total-bill">0</span></span>
+        </div>
+        <a id="checkout-link" class="mt-7 block bg-black px-7 py-4 text-center text-sm font-bold text-white" href="checkout.html">Proceed to Checkout</a>
+        <a class="mt-3 block border border-black px-7 py-4 text-center text-sm font-bold" href="index.html#products">Continue Shopping</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#f6f6f6] px-4 py-12 md:px-8">
+    <div class="mx-auto grid max-w-[1440px] gap-10 md:grid-cols-4">
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="abbaya.html">Abayas</a>
+          <a href="kurta.html">Kurtas</a>
+          <a href="formal.html">Formal</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Veloura</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="shop.html">Outlets</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Support</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="contact.html">Contact</a>
+          <a href="cart.html">Bag</a>
+          <a href="checkout.html">Checkout</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Get in Touch</h3>
+        <p class="text-sm leading-6 text-neutral-700">Faisalabad, ChenOne Road, Near Outfitters, Pakistan.</p>
+        <p class="mt-3 text-sm text-neutral-700">support@veloura.pk</p>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[1440px] border-t border-neutral-300 pt-8">
+      <p class="text-xs text-neutral-600">Copyright &copy; 2025 Veloura. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById("cart-items");
+      const emptyCart = document.getElementById("empty-cart");
+      const clearButton = document.getElementById("clear-cart-btn");
+      const checkoutLink = document.getElementById("checkout-link");
+      const subtotal = cart.reduce((total, item) => total + ((Number(item.price) || 0) * (item.quantity || 1)), 0);
+      const shipping = subtotal > 0 ? 130 : 0;
+      const total = subtotal + shipping;
+
+      document.getElementById("subtotal").textContent = subtotal.toLocaleString();
+      document.getElementById("shipping").textContent = shipping.toLocaleString();
+      document.getElementById("total-bill").textContent = total.toLocaleString();
+      emptyCart.classList.toggle("hidden", cart.length > 0);
+      clearButton.classList.toggle("hidden", cart.length === 0);
+      checkoutLink.classList.toggle("pointer-events-none", cart.length === 0);
+      checkoutLink.classList.toggle("opacity-40", cart.length === 0);
+
+      container.innerHTML = cart.map((item, index) => `
+        <article class="grid gap-4 border border-neutral-200 p-4 sm:grid-cols-[120px_1fr_auto]">
+          <img class="h-[170px] w-full object-cover object-top sm:h-[150px]" src="${item.img}" alt="${item.name}">
+          <div>
+            <h3 class="font-bold">${item.name}</h3>
+            <p class="mt-2 text-sm text-neutral-600">PKR ${Number(item.price).toLocaleString()}</p>
+            <div class="mt-5 inline-flex items-center border border-neutral-300">
+              <button class="quantity-btn px-4 py-2 text-lg" type="button" data-index="${index}" data-action="decrease">-</button>
+              <input class="w-14 border-x border-neutral-300 py-2 text-center text-sm outline-none" type="number" min="1" value="${item.quantity || 1}" data-index="${index}" aria-label="Quantity for ${item.name}">
+              <button class="quantity-btn px-4 py-2 text-lg" type="button" data-index="${index}" data-action="increase">+</button>
+            </div>
+          </div>
+          <div class="flex items-start justify-between gap-4 sm:block sm:text-right">
+            <p class="font-bold">PKR ${(Number(item.price) * (item.quantity || 1)).toLocaleString()}</p>
+            <button class="remove-btn mt-0 text-sm underline sm:mt-5" type="button" data-index="${index}">Remove</button>
+          </div>
+        </article>
+      `).join("");
+
+      updateCartCount();
+    }
+
+    document.getElementById("cart-items").addEventListener("click", (event) => {
+      const quantityButton = event.target.closest(".quantity-btn");
+      const removeButton = event.target.closest(".remove-btn");
+
+      if (quantityButton) {
+        const index = Number(quantityButton.dataset.index);
+        const cart = getCart();
+        const current = cart[index]?.quantity || 1;
+        updateCartItem(index, quantityButton.dataset.action === "increase" ? current + 1 : current - 1);
+        renderCart();
+      }
+
+      if (removeButton) {
+        removeCartItem(Number(removeButton.dataset.index));
+        renderCart();
+      }
+    });
+
+    document.getElementById("cart-items").addEventListener("change", (event) => {
+      if (event.target.matches("input[type='number']")) {
+        updateCartItem(Number(event.target.dataset.index), event.target.value);
+        renderCart();
+      }
+    });
+
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      clearCart();
+      renderCart();
+    });
+
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    const searchPanel = document.getElementById("search-panel");
+    const searchInput = document.getElementById("search-input");
+    document.getElementById("search-btn").addEventListener("click", () => {
+      searchPanel.classList.remove("hidden");
+      searchInput.focus();
+    });
+    document.getElementById("close-search").addEventListener("click", () => {
+      searchPanel.classList.add("hidden");
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const query = searchInput.value.toLowerCase();
+        if (query.includes("abaya")) window.location.href = "abbaya.html";
+        else if (query.includes("formal") || query.includes("dress")) window.location.href = "formal.html";
+        else if (query.includes("kurta") || query.includes("kurti")) window.location.href = "kurta.html";
+        else if (query.includes("outlet") || query.includes("store")) window.location.href = "shop.html";
+        else window.location.href = "contact.html";
+      }
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

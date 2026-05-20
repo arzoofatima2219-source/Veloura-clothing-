@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Veloura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Manrope", Arial, Helvetica, sans-serif; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .veloura-logo { font-size: 30px; font-weight: 700; letter-spacing: .18em; line-height: 1; text-transform: uppercase; }
+    .footer-heading { font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+    .field { border: 1px solid #d4d4d4; padding: 14px 16px; width: 100%; outline: none; }
+    .field:focus { border-color: #000; }
+  </style>
+</head>
+<body class="bg-white text-black">
+  <div class="bg-[#f6eee8] text-center text-[13px] leading-6 py-3">All custom sizing queries are handled through WhatsApp and contact support.</div>
+  <header class="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(0,0,0,0.12)]">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 md:px-8">
+      <button id="menu-btn" class="flex min-w-[150px] items-center gap-2 text-[13px]" type="button"><span class="material-symbols-outlined text-[24px]">menu</span><span class="hidden md:inline">Menu</span></button>
+      <a class="veloura-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" href="index.html">Veloura</a>
+      <a class="flex min-w-[150px] items-center justify-end gap-2 text-[13px]" href="cart.html"><span class="material-symbols-outlined text-[22px]">shopping_bag</span>Bag <span id="cart-count">0</span></a>
+    </div>
+    <nav class="hidden border-t border-neutral-100 md:block">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-center gap-10 px-8 py-4 text-[14px]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="kurta.html" class="hover:underline">Kurtas</a>
+        <a href="formal.html" class="hover:underline">Formal</a>
+        <a href="abbaya.html" class="hover:underline">Abayas</a>
+        <a href="shop.html" class="hover:underline">Outlets</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="contact.html" class="hover:underline">Contact</a>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-neutral-100 bg-white px-4 py-5">
+      <div class="grid gap-4 text-[14px]">
+        <a href="index.html">Home</a>
+        <a href="kurta.html">Kurtas</a>
+        <a href="formal.html">Formal</a>
+        <a href="abbaya.html">Abayas</a>
+        <a href="shop.html">Outlets</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 md:grid-cols-[1fr_420px] md:px-8 md:py-20">
+    <section>
+      <p class="text-xs font-bold uppercase tracking-[0.24em]">Secure Checkout</p>
+      <h1 class="serif mt-4 text-[46px] font-semibold md:text-[70px]">Complete your order.</h1>
+      <form id="checkout-form" class="mt-10 grid gap-5">
+        <div class="grid gap-5 md:grid-cols-2">
+          <input class="field" type="text" name="firstName" placeholder="First name" required>
+          <input class="field" type="text" name="lastName" placeholder="Last name" required>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <input class="field" type="email" name="email" placeholder="Email address" required>
+          <input class="field" type="tel" name="phone" placeholder="Phone number" required>
+        </div>
+        <input class="field" type="text" name="address" placeholder="Delivery address" required>
+        <div class="grid gap-5 md:grid-cols-3">
+          <input class="field" type="text" name="city" placeholder="City" required>
+          <input class="field" type="text" name="area" placeholder="Area" required>
+          <select class="field" name="payment" required>
+            <option value="">Payment method</option>
+            <option>Cash on delivery</option>
+            <option>Bank transfer</option>
+          </select>
+        </div>
+        <textarea class="field min-h-[120px]" name="notes" placeholder="Order notes, sizing, or delivery instructions"></textarea>
+        <button class="bg-black px-8 py-4 text-sm font-bold text-white" type="submit">Place Order</button>
+        <p id="checkout-msg" class="hidden border border-black p-4 text-sm font-bold"></p>
+      </form>
+    </section>
+
+    <aside class="h-fit border border-neutral-200 p-6">
+      <h2 class="serif text-[30px] font-semibold">Order Summary</h2>
+      <div id="checkout-items" class="mt-6 grid gap-4"></div>
+      <div class="mt-6 grid gap-4 border-t border-neutral-200 pt-6 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><strong>PKR <span id="subtotal">0</span></strong></div>
+        <div class="flex justify-between"><span>Shipping</span><strong>PKR <span id="shipping">0</span></strong></div>
+        <div class="flex justify-between text-lg"><span>Total</span><strong>PKR <span id="total">0</span></strong></div>
+      </div>
+      <a class="mt-6 block border border-black px-7 py-4 text-center text-sm font-bold" href="cart.html">Edit Bag</a>
+    </aside>
+  </main>
+
+  <footer class="bg-[#f6f6f6] px-4 py-12 md:px-8">
+    <div class="mx-auto grid max-w-[1440px] gap-10 md:grid-cols-4">
+      <div><h3 class="footer-heading">Shop</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="abbaya.html">Abayas</a><a href="kurta.html">Kurtas</a><a href="formal.html">Formal</a></div></div>
+      <div><h3 class="footer-heading">Veloura</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="index.html">Home</a><a href="about.html">About</a><a href="shop.html">Outlets</a></div></div>
+      <div><h3 class="footer-heading">Support</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="contact.html">Contact</a><a href="cart.html">Bag</a><a href="checkout.html">Checkout</a></div></div>
+      <div><h3 class="footer-heading">Get in Touch</h3><p class="text-sm leading-6 text-neutral-700">Faisalabad, ChenOne Road, Near Outfitters, Pakistan.</p><p class="mt-3 text-sm text-neutral-700">support@veloura.pk</p></div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[1440px] border-t border-neutral-300 pt-8"><p class="text-xs text-neutral-600">Copyright &copy; 2025 Veloura. All Rights Reserved.</p></div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    const cart = getCart();
+    const subtotal = cart.reduce((total, item) => total + ((Number(item.price) || 0) * (item.quantity || 1)), 0);
+    const shipping = subtotal > 0 ? 130 : 0;
+    document.getElementById("checkout-items").innerHTML = cart.length ? cart.map((item) => `
+      <article class="grid grid-cols-[72px_1fr] gap-4">
+        <img class="h-24 w-full object-cover object-top" src="${item.img}" alt="${item.name}">
+        <div class="text-sm">
+          <h3 class="font-bold">${item.name}</h3>
+          <p class="mt-1 text-neutral-600">Qty ${item.quantity || 1}</p>
+          <p class="mt-1 font-bold">PKR ${(Number(item.price) * (item.quantity || 1)).toLocaleString()}</p>
+        </div>
+      </article>
+    `).join("") : `<p class="text-sm text-neutral-600">Your bag is empty.</p>`;
+    document.getElementById("subtotal").textContent = subtotal.toLocaleString();
+    document.getElementById("shipping").textContent = shipping.toLocaleString();
+    document.getElementById("total").textContent = (subtotal + shipping).toLocaleString();
+
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = document.getElementById("checkout-msg");
+      if (!getCart().length) {
+        message.textContent = "Your bag is empty. Please add an item before placing an order.";
+        message.classList.remove("hidden");
+        return;
+      }
+      clearCart();
+      document.getElementById("checkout-items").innerHTML = `<p class="text-sm text-neutral-600">Your bag is empty.</p>`;
+      document.getElementById("subtotal").textContent = "0";
+      document.getElementById("shipping").textContent = "0";
+      document.getElementById("total").textContent = "0";
+      message.textContent = "Thank you. Your order has been placed successfully.";
+      message.classList.remove("hidden");
+      event.target.reset();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>

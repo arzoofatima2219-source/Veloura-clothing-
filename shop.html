@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outlets - Veloura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Manrope", Arial, Helvetica, sans-serif; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .veloura-logo { font-size: 30px; font-weight: 700; letter-spacing: .18em; line-height: 1; text-transform: uppercase; }
+    .footer-heading { font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-black">
+  <div class="bg-[#f6eee8] text-center text-[13px] leading-6 py-3">All custom sizing queries are handled through WhatsApp and contact support.</div>
+  <div class="bg-black text-center text-[13px] leading-6 py-3 text-white">Veloura Luxury Pret - visit our outlets across Pakistan.</div>
+
+  <header class="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(0,0,0,0.12)]">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 md:px-8">
+      <div class="flex min-w-[150px] items-center gap-6">
+        <button id="menu-btn" class="flex items-center gap-2 text-[13px]" type="button"><span class="material-symbols-outlined text-[24px]">menu</span><span class="hidden md:inline">Menu</span></button>
+        <button id="search-btn" class="flex items-center gap-2 text-[13px]" type="button"><span class="material-symbols-outlined text-[22px]">search</span>Search</button>
+      </div>
+      <a class="veloura-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" href="index.html">Veloura</a>
+      <div class="flex min-w-[150px] items-center justify-end gap-6">
+        <a class="flex items-center gap-2 text-[13px]" href="contact.html"><span class="material-symbols-outlined text-[22px]">person</span>Account</a>
+        <a class="flex items-center gap-2 text-[13px]" href="cart.html"><span class="material-symbols-outlined text-[22px]">shopping_bag</span>Bag <span id="cart-count">0</span></a>
+      </div>
+    </div>
+    <nav class="hidden border-t border-neutral-100 md:block">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-center gap-10 px-8 py-4 text-[14px]">
+        <a href="index.html" class="hover:underline">Home</a><a href="kurta.html" class="hover:underline">Kurtas</a><a href="formal.html" class="hover:underline">Formal</a><a href="abbaya.html" class="hover:underline">Abayas</a><a href="shop.html" class="font-bold underline underline-offset-4">Outlets</a><a href="about.html" class="hover:underline">About</a><a href="contact.html" class="hover:underline">Contact</a>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-neutral-100 bg-white px-4 py-5">
+      <div class="grid gap-4 text-[14px]"><a href="index.html">Home</a><a href="kurta.html">Kurtas</a><a href="formal.html">Formal</a><a href="abbaya.html">Abayas</a><a href="shop.html">Outlets</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    </div>
+  </header>
+
+  <div id="search-panel" class="fixed inset-x-0 top-0 z-[60] hidden border-b border-neutral-200 bg-white p-4 shadow-xl md:p-8">
+    <div class="mx-auto flex max-w-[900px] items-center gap-4"><span class="material-symbols-outlined">search</span><input id="search-input" class="w-full text-xl outline-none" type="search" placeholder="Search abayas, kurtas, formal dresses..."><button id="close-search" class="material-symbols-outlined" type="button">close</button></div>
+  </div>
+
+  <main>
+    <section class="relative min-h-[520px] overflow-hidden md:min-h-[660px]">
+      <img class="h-[520px] w-full object-cover object-top md:h-[660px]" src="assets/images/white2.webp" alt="Veloura outlets">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-4 py-12 text-white md:px-8 md:py-20">
+        <p class="text-xs font-bold uppercase tracking-[0.24em]">Visit Our Stores</p>
+        <h1 class="serif mt-5 max-w-4xl text-[44px] font-semibold leading-tight md:text-[72px]">Find a Veloura outlet.</h1>
+        <p class="mt-6 max-w-xl text-[16px] leading-8 text-white/85">Visit us for styling, sizing, order help, and a closer look at our current edits.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 py-14 md:px-8 md:py-20">
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3" id="stores-grid"></div>
+    </section>
+  </main>
+
+  <footer class="bg-[#f6f6f6] px-4 py-12 md:px-8">
+    <div class="mx-auto grid max-w-[1440px] gap-10 md:grid-cols-4">
+      <div><h3 class="footer-heading">Shop</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="abbaya.html">Abayas</a><a href="kurta.html">Kurtas</a><a href="formal.html">Formal</a></div></div>
+      <div><h3 class="footer-heading">Veloura</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="index.html">Home</a><a href="about.html">About</a><a href="shop.html">Outlets</a></div></div>
+      <div><h3 class="footer-heading">Support</h3><div class="flex flex-col gap-3 text-sm text-neutral-700"><a href="contact.html">Contact</a><a href="cart.html">Bag</a><a href="checkout.html">Checkout</a></div></div>
+      <div><h3 class="footer-heading">Get in Touch</h3><p class="text-sm leading-6 text-neutral-700">Faisalabad, ChenOne Road, Near Outfitters, Pakistan.</p><p class="mt-3 text-sm text-neutral-700">support@veloura.pk</p></div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[1440px] border-t border-neutral-300 pt-8"><p class="text-xs text-neutral-600">Copyright &copy; 2025 Veloura. All Rights Reserved.</p></div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    const stores = [
+      { city: "Lahore", title: "Bahria Town Phase 4", address: "Veloura Outlet, Bahria Town Phase 4, Lahore", map: "https://www.google.com/maps?q=Bahria+Town+Phase+4+Lahore&output=embed", link: "https://www.google.com/maps/search/?api=1&query=Bahria+Town+Phase+4+Lahore" },
+      { city: "Faisalabad", title: "ChenOne Road", address: "Near Outfitters, ChenOne Road, Faisalabad", map: "https://www.google.com/maps?q=ChenOne+Road+Faisalabad+Near+Outfitters&output=embed", link: "https://www.google.com/maps/search/?api=1&query=ChenOne+Road+Faisalabad+Near+Outfitters" },
+      { city: "Karachi", title: "DHA Phase 6", address: "Main Commercial Area, DHA Phase 6, Karachi", map: "https://www.google.com/maps?q=DHA+Karachi&output=embed", link: "https://www.google.com/maps/search/?api=1&query=DHA+Karachi" },
+      { city: "Multan", title: "Bahria Town", address: "Main Boulevard, Plaza No. 3, Shop 3, Multan", map: "https://www.google.com/maps?q=Bahria+Town+Multan&output=embed", link: "https://www.google.com/maps/search/?api=1&query=Bahria+Town+Multan" },
+      { city: "Islamabad", title: "DHA Commercial", address: "Main Area, Commercial Block, Shop No. 24, Islamabad", map: "https://www.google.com/maps?q=DHA+Islamabad&output=embed", link: "https://www.google.com/maps/search/?api=1&query=DHA+Islamabad" }
+    ];
+
+    document.getElementById("stores-grid").innerHTML = stores.map((store) => `
+      <article class="reveal border border-neutral-200 bg-white">
+        <iframe class="h-72 w-full border-0" src="${store.map}" loading="lazy" title="${store.city} outlet map"></iframe>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-neutral-500">${store.city}</p>
+          <h2 class="serif mt-2 text-[30px] font-semibold">${store.title}</h2>
+          <p class="mt-3 min-h-[52px] text-sm leading-6 text-neutral-700">${store.address}</p>
+          <div class="mt-6 flex gap-3">
+            <a class="flex-1 bg-black px-5 py-3 text-center text-sm font-bold text-white" href="${store.link}" target="_blank" rel="noopener">Open Map</a>
+            <a class="flex-1 border border-black px-5 py-3 text-center text-sm font-bold" href="contact.html">Contact</a>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("menu-btn").addEventListener("click", () => document.getElementById("mobile-menu").classList.toggle("hidden"));
+    const searchPanel = document.getElementById("search-panel");
+    const searchInput = document.getElementById("search-input");
+    document.getElementById("search-btn").addEventListener("click", () => { searchPanel.classList.remove("hidden"); searchInput.focus(); });
+    document.getElementById("close-search").addEventListener("click", () => searchPanel.classList.add("hidden"));
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const query = searchInput.value.toLowerCase();
+        if (query.includes("abaya")) window.location.href = "abbaya.html";
+        else if (query.includes("formal") || query.includes("dress")) window.location.href = "formal.html";
+        else if (query.includes("kurta") || query.includes("kurti")) window.location.href = "kurta.html";
+        else window.location.href = "contact.html";
+      }
+    });
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("in-view"); observer.unobserve(entry.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

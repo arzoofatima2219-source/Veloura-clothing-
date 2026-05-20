@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formal Dresses - Veloura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Manrope", Arial, Helvetica, sans-serif; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .product-img { aspect-ratio: 2 / 3; object-fit: cover; object-position: top center; }
+    .veloura-logo { font-size: 30px; font-weight: 700; letter-spacing: .18em; line-height: 1; text-transform: uppercase; }
+    .footer-heading { font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .marquee-track { animation: marquee 24s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+<body class="bg-white text-black">
+  <div class="bg-[#f6eee8] text-center text-[13px] leading-6 py-3">
+    All custom sizing queries are handled through WhatsApp and contact support.
+  </div>
+  <div class="bg-black text-center text-[13px] leading-6 py-3 text-white">
+    Veloura Luxury Pret - new embroidered kurtas and tailored sets now available.
+  </div>
+
+  <header class="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(0,0,0,0.12)]">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 md:px-8">
+      <div class="flex min-w-[150px] items-center gap-6">
+        <button id="menu-btn" class="flex items-center gap-2 text-[13px]" type="button">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+          <span class="hidden md:inline">Menu</span>
+        </button>
+        <button id="search-btn" class="flex items-center gap-2 text-[13px]" type="button">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+          Search
+        </button>
+      </div>
+
+      <a class="veloura-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" href="index.html" aria-label="Veloura home">Veloura</a>
+
+      <div class="flex min-w-[150px] items-center justify-end gap-6">
+        <a class="flex items-center gap-2 text-[13px]" href="contact.html">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+          Account
+        </a>
+        <a class="flex items-center gap-2 text-[13px]" href="cart.html">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          Bag <span id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="hidden border-t border-neutral-100 md:block">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-center gap-10 px-8 py-4 text-[14px]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="kurta.html" class="hover:underline">Kurtas</a>
+        <a href="formal.html" class="font-bold underline underline-offset-4">Formal</a>
+        <a href="abbaya.html" class="hover:underline">Abayas</a>
+        <a href="shop.html" class="hover:underline">Outlets</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="contact.html" class="hover:underline">Contact</a>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-neutral-100 bg-white px-4 py-5">
+      <div class="grid gap-4 text-[14px]">
+        <a href="index.html">Home</a>
+        <a href="kurta.html">Kurtas</a>
+        <a href="formal.html">Formal</a>
+        <a href="abbaya.html">Abayas</a>
+        <a href="shop.html">Outlets</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-panel" class="fixed inset-x-0 top-0 z-[60] hidden border-b border-neutral-200 bg-white p-4 shadow-xl md:p-8">
+    <div class="mx-auto flex max-w-[900px] items-center gap-4">
+      <span class="material-symbols-outlined">search</span>
+      <input id="search-input" class="w-full text-xl outline-none" type="search" placeholder="Search abayas, kurtas, formal dresses..." />
+      <button id="close-search" class="material-symbols-outlined" type="button">close</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="relative min-h-[560px] overflow-hidden md:min-h-[680px]">
+      <img class="h-[560px] w-full object-cover object-top md:h-[680px]" src="assets/images/formal.webp" alt="Formal Dresses Collection" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-4 py-12 text-white md:px-8 md:py-20">
+        <div class="reveal max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.24em]">Occasion Wear</p>
+          <h1 class="serif mt-5 text-[44px] font-semibold leading-tight md:text-[72px]">Formal dresses made for special moments.</h1>
+          <p class="mt-6 max-w-xl text-[16px] leading-8 text-white/85">Elegant evening wear, luxurious fabrics, and graceful silhouettes for weddings, dinners, and celebrations.</p>
+          <a class="mt-9 inline-block bg-white px-8 py-4 text-sm font-bold text-black" href="#products">Shop Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 py-14 md:px-8 md:py-20">
+      <div class="reveal text-center">
+        <h2 class="serif text-[36px] font-semibold md:text-[52px]">Just In - New Arrivals</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-neutral-700">A curated Veloura edit inspired by luxury evening styling: refined details, elevated fabrics, and graceful silhouettes.</p>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+        <a class="border border-black px-6 py-3" href="#products">Evening Gowns</a>
+        <a class="border border-neutral-300 px-6 py-3 hover:border-black" href="#products">Embroidered Suits</a>
+        <a class="border border-neutral-300 px-6 py-3 hover:border-black" href="#products">Luxury Formals</a>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 pb-12 md:px-8">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <a class="reveal group relative min-h-[520px] overflow-hidden bg-black" href="#products">
+          <img class="h-full w-full object-cover object-top opacity-90 transition duration-700 group-hover:scale-105" src="assets/images/red.webp" alt="Evening Gowns" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-8 text-white">
+            <p class="text-xs uppercase tracking-[0.22em]">Veloura</p>
+            <h3 class="serif mt-2 text-4xl">Evening Gowns</h3>
+            <span class="mt-4 inline-block border-b border-white pb-1 text-sm">View Collection</span>
+          </div>
+        </a>
+        <a class="reveal group relative min-h-[520px] overflow-hidden bg-black" href="#products">
+          <img class="h-full w-full object-cover object-top opacity-90 transition duration-700 group-hover:scale-105" src="assets/images/blue.jpg" alt="Embroidered Suits" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-8 text-white">
+            <p class="text-xs uppercase tracking-[0.22em]">Veloura</p>
+            <h3 class="serif mt-2 text-4xl">Embroidered Suits</h3>
+            <span class="mt-4 inline-block border-b border-white pb-1 text-sm">View Collection</span>
+          </div>
+        </a>
+        <a class="reveal group relative min-h-[520px] overflow-hidden bg-black" href="#products">
+          <img class="h-full w-full object-cover object-top opacity-90 transition duration-700 group-hover:scale-105" src="assets/images/green.webp" alt="Luxury Formals" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-8 text-white">
+            <p class="text-xs uppercase tracking-[0.22em]">Veloura</p>
+            <h3 class="serif mt-2 text-4xl">Luxury Formals</h3>
+            <span class="mt-4 inline-block border-b border-white pb-1 text-sm">View Collection</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 py-12 md:px-8 md:py-16">
+      <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+        <div class="reveal">
+          <h2 class="serif text-[34px] font-semibold md:text-[46px]">Shop the Formal Edit</h2>
+          <p class="mt-3 text-[15px] leading-7 text-neutral-700">Elegant evening wear, luxurious fabrics, and stunning silhouettes.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center text-sm">
+          <a class="border border-neutral-200 px-4 py-4 hover:border-black" href="#products">New Arrivals</a>
+          <a class="border border-neutral-200 px-4 py-4 hover:border-black" href="#products">Gowns</a>
+          <a class="border border-neutral-200 px-4 py-4 hover:border-black" href="#products">Suits</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="mx-auto max-w-[1440px] px-4 pb-16 md:px-8">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4" id="products-grid"></div>
+    </section>
+
+    <section class="bg-[#f6f6f6] px-4 py-14 md:px-8">
+      <div class="mx-auto grid max-w-[1440px] gap-8 md:grid-cols-2 md:items-center">
+        <img class="h-[640px] w-full object-cover object-top" src="assets/images/net.jpg" alt="Embroidered formal set" />
+        <div class="reveal p-0 md:p-10">
+          <h2 class="serif text-[34px] font-semibold md:text-[52px]">A closer look at the formal edit.</h2>
+          <p class="mt-4 text-[15px] leading-7 text-neutral-700">Pair a statement dress with elegant accessories for weddings, formal dinners, or special events. Add your favorites to the bag and checkout from the cart page.</p>
+          <a class="mt-8 inline-block bg-black px-8 py-4 text-sm font-bold text-white" href="cart.html">View Bag</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="overflow-hidden bg-black py-5 text-white">
+      <div class="marquee-track flex w-max gap-8 whitespace-nowrap text-sm uppercase tracking-[0.18em]">
+        <span>As seen on celebrities and influencers!</span>
+        <span>Veloura luxury pret</span>
+        <span>As seen on celebrities and influencers!</span>
+        <span>Veloura luxury pret</span>
+        <span>As seen on celebrities and influencers!</span>
+        <span>Veloura luxury pret</span>
+      </div>
+    </section>
+
+    <section class="grid border-y border-neutral-200 md:grid-cols-3">
+      <a class="flex min-h-[120px] items-center justify-center gap-4 border-b border-neutral-200 px-4 text-center md:border-b-0 md:border-r" href="contact.html">
+        <span class="material-symbols-outlined text-[34px]">local_shipping</span>
+        <h3 class="font-bold">Shipping Charges Starting from Rs. 130</h3>
+      </a>
+      <a class="flex min-h-[120px] items-center justify-center gap-4 border-b border-neutral-200 px-4 text-center md:border-b-0 md:border-r" href="cart.html">
+        <span class="material-symbols-outlined text-[34px]">orders</span>
+        <div>
+          <h3 class="font-bold">TRACK YOUR ORDER</h3>
+          <p class="text-sm text-neutral-600">Check status of your order.</p>
+        </div>
+      </a>
+      <a class="flex min-h-[120px] items-center justify-center gap-4 px-4 text-center" href="shop.html">
+        <span class="material-symbols-outlined text-[34px]">storefront</span>
+        <div>
+          <h3 class="font-bold">Find stores</h3>
+          <p class="text-sm text-neutral-600">Stores countrywide across Pakistan.</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="bg-[#f6f6f6] px-4 py-12 md:px-8">
+    <div class="mx-auto grid max-w-[1440px] gap-10 md:grid-cols-4">
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="abbaya.html">Abayas</a>
+          <a href="kurta.html">Kurtas</a>
+          <a href="formal.html">Formal</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Veloura</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="shop.html">Outlets</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Support</h3>
+        <div class="flex flex-col gap-3 text-sm text-neutral-700">
+          <a href="contact.html">Contact</a>
+          <a href="cart.html">Bag</a>
+          <a href="checkout.html">Checkout</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Get in Touch</h3>
+        <p class="text-sm leading-6 text-neutral-700">Faisalabad, ChenOne Road, Near Outfitters, Pakistan.</p>
+        <p class="mt-3 text-sm text-neutral-700">support@veloura.pk</p>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[1440px] border-t border-neutral-300 pt-8">
+      <p class="text-xs text-neutral-600">Copyright &copy; 2025 Veloura. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    const formals = [
+      { category: "Embroidered | Chiffon", name: "Ruby Red Maxi", price: 5999, img: "assets/images/red.webp" },
+      { category: "Embroidered | Net", name: "Champagne Net Dress", price: 7499, img: "assets/images/net.jpg" },
+      { category: "Embroidered | Silk", name: "Emerald Green Gown", price: 6899, img: "assets/images/green.webp" },
+      { category: "Embroidered | Chiffon", name: "Golden Embroidered Suit", price: 7299, img: "assets/images/golden.jpeg" },
+      { category: "Embroidered | Silk", name: "Midnight Blue Formal", price: 7999, img: "assets/images/blue.jpg" },
+      { category: "Embroidered | Net", name: "Silver Glam Dress", price: 8999, img: "assets/images/silver.jpg" },
+      { category: "Embroidered | Chiffon", name: "Classic Maroon Frock", price: 5799, img: "assets/images/maroon.jpg" },
+      { category: "Embroidered | Net", name: "Soft Blush Pink Gown", price: 6199, img: "assets/images/tea.jpg" }
+    ];
+
+    document.getElementById("products-grid").innerHTML = formals.map((item) => `
+      <article class="reveal">
+        <div class="relative overflow-hidden bg-neutral-100">
+          <img class="product-img w-full transition duration-500 hover:scale-105" src="${item.img}" alt="${item.name}">
+          <button class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow" type="button" aria-label="Add to wishlist">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+          </button>
+        </div>
+        <div class="pt-4 text-sm">
+          <p class="text-neutral-500">${item.category}</p>
+          <h3 class="mt-2 font-medium">${item.name}</h3>
+          <p class="mt-2 font-bold">PKR ${item.price.toLocaleString()}</p>
+          <button class="mt-4 w-full border border-black px-3 py-3 text-xs font-bold uppercase tracking-wide hover:bg-black hover:text-white" onclick="addToCart('${item.name}', ${item.price}, '${item.img}')">Add to Bag</button>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const searchPanel = document.getElementById("search-panel");
+    const searchInput = document.getElementById("search-input");
+    document.getElementById("search-btn").addEventListener("click", () => {
+      searchPanel.classList.remove("hidden");
+      searchInput.focus();
+    });
+    document.getElementById("close-search").addEventListener("click", () => {
+      searchPanel.classList.add("hidden");
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const query = searchInput.value.toLowerCase();
+        if (query.includes("abaya")) window.location.href = "abbaya.html";
+        else if (query.includes("formal") || query.includes("dress")) window.location.href = "formal.html";
+        else if (query.includes("kurta") || query.includes("kurti")) window.location.href = "kurta.html";
+        else window.location.href = "contact.html";
+      }
+    });
+  </script>
+</body>
+</html>
